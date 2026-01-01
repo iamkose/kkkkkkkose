@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>야매 운세 사이트</title>
+
+    <style>
+        body {
+            background-color: #e3f2fd;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            width: 90%;
+            max-width: 320px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h2 {
+            color: #0d47a1;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            border: 1px solid #90caf9;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #0d47a1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #08306b;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>오늘의 운세를 시험하세요</h2>
+
+    <input type="text" id="nameInput" placeholder="이름을 입력하세요">
+    <button onclick="showFortune()">운세 보기</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function showFortune() {
+        const name = document.getElementById("nameInput").value;
+
+        if (name === "") {
+            alert("이름 입력하라니까");
+            return;
+        }
+
+        const fortunes = [
+            "메롱. 사실 결과는 하나입니다. 바보~"
+        ];
+
+        const random = Math.floor(Math.random() * fortunes.length);
+
+        document.getElementById("result").innerText =
+            name + "님, " + fortunes[random];
+    }
+</script>
+
+</body>
+</html>
